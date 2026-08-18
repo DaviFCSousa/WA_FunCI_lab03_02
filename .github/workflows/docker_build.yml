@@ -1,7 +1,9 @@
 name: Build on DockerHub
-
 on:
   push:
+env:
+  DOCKERHUB_USERNAME: ${{ secrets.DOCKERHUB_USERNAME }}
+  DOCKERHUB_TOKEN: ${{ secrets.DOCKERHUB_TOKEN }}
 
 jobs:
   build:
@@ -18,17 +20,15 @@ jobs:
         with:
           username: ${{ secrets.DOCKERHUB_USERNAME }}
           password: ${{ secrets.DOCKERHUB_TOKEN }}
-
       - name: Build and push Docker image
         uses: docker/build-push-action@v5
         with:
           context: ./
           push: true
-          tags: ${{ secrets.DOCKERHUB_USERNAME }}/webacademy:latest
-
+          #dockerfile: ./Dockerfile # Specify the path to your Dockerfile
+          tags: davis0usa/webacademy:latest
   deploy:
-    needs: build
     runs-on: ubuntu-latest
     steps:
-      - name: Fazendo deploy
-        run: echo "Deploy com sucesso!"
+    - name: Fazendo deploy
+      run: echo "Deploy com sucesso!"
